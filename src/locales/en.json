@@ -1,0 +1,240 @@
+{
+  "app": {
+    "title": "Resume Parser",
+    "description": "Extract and analyze resume data with AI-powered parsing"
+  },
+  "header": {
+    "title": "Resume Parser",
+    "atsChecker": "ATS Checker"
+  },
+  "home": {
+    "badge": "AI-Powered Resume Analysis",
+    "atsChecker": "ATS Checker",
+    "demo": {
+      "personalInfo": "Personal Information",
+      "name": "Name:",
+      "email": "Email:",
+      "experience": "Experience",
+      "sampleName": "John Doe",
+      "sampleEmail": "john@example.com",
+      "sampleJob": "Software Engineer",
+      "samplePeriod": "2020 - Present"
+    }
+  },
+  "navigation": {
+    "home": "Home",
+    "parser": "Resume Parser",
+    "converter": "Converter"
+  },
+  "home": {
+    "title": "Welcome to Resume Parser",
+    "subtitle": "Extract structured data from resumes in multiple formats",
+    "badge": "AI-Powered Resume Analysis",
+    "atsChecker": "ATS Checker",
+    "features": {
+      "title": "Features",
+      "multiFormat": "Multiple Format Support",
+      "multiFormatDesc": "Supports PDF, DOC, DOCX files",
+      "aiPowered": "AI-Powered Extraction",
+      "aiPoweredDesc": "Advanced text analysis and data extraction",
+      "multiLanguage": "Multi-Language Support",
+      "multiLanguageDesc": "Supports multiple Indian languages",
+      "exportData": "Export Data",
+      "exportDataDesc": "Export extracted data in various formats"
+    },
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "demo": {
+      "personalInfo": "Personal Information",
+      "name": "Name:",
+      "email": "Email:",
+      "experience": "Experience",
+      "sampleName": "John Doe",
+      "sampleEmail": "john@example.com",
+      "sampleJob": "Software Engineer",
+      "samplePeriod": "2020 - Present"
+    }
+  },
+  "parser": {
+    "title": "Resume Parser",
+    "upload": {
+      "title": "Upload Resume",
+      "description": "Upload your resume file to extract structured data",
+      "dragDrop": "Drag and drop your file here, or click to browse",
+      "supportedFormats": "Supported formats: DOC, DOCX (PDF support coming soon)",
+      "maxSize": "Maximum file size: 10MB",
+      "uploading": "Uploading...",
+      "processing": "Processing...",
+      "success": "File uploaded successfully!",
+      "error": "Error uploading file. Please try again."
+    },
+    "extractedData": {
+      "title": "Extracted Data",
+      "personalInfo": "Personal Information",
+      "contact": "Contact Information",
+      "experience": "Work Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "certifications": "Certifications",
+      "languages": "Languages",
+      "summary": "Summary"
+    },
+    "actions": {
+      "extract": "Extract Data",
+      "download": "Download Data",
+      "clear": "Clear",
+      "newFile": "Upload New File"
+    },
+    "noData": "No data extracted yet. Please upload a resume file.",
+    "extractionError": "Error extracting data from the file. Please try a different file."
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "reset": "Reset"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "footer": {
+    "description": "Resume Parser",
+    "subtitle": "Professional resume parsing and ATS analysis with AI-powered insights.",
+    "quickLinks": "Quick Links",
+    "features": "Features",
+    "connect": "Connect",
+    "links": {
+      "home": "Home",
+      "parser": "Resume Parser",
+      "ats": "ATS Checker"
+    },
+    "featureList": {
+      "aiAnalysis": "AI-Powered Analysis",
+      "multiFormat": "Multi-format Support",
+      "atsOptimization": "ATS Optimization",
+      "professionalInsights": "Professional Insights"
+    },
+    "copyright": "© {{year}} Resume Parser. All rights reserved.",
+    "madeWith": "Made with ❤️ by Vikas Tomar"
+  },
+  "atsChecker": {
+    "title": "ATS Checker",
+    "subtitle": "Optimize your resume for Applicant Tracking Systems with AI-powered analysis",
+    "upload": {
+      "title": "Upload Resume",
+      "subtitle": "Upload your resume file to get started with ATS analysis",
+      "dragDrop": "Drag and drop your file here",
+      "orClick": "or click to browse",
+      "maxSize": "Maximum file size: 10MB"
+    },
+    "jobDescription": {
+      "title": "Job Description (Optional)",
+      "subtitle": "Add a job description for targeted analysis",
+      "toggle": "Add Job Description",
+      "hide": "Hide Job Description",
+      "placeholder": "Paste the job description here for targeted analysis...",
+      "note": "Adding a job description will provide more accurate and targeted analysis results."
+    },
+    "buttons": {
+      "analyze": "Analyze Resume",
+      "analyzing": "Analyzing...",
+      "clear": "Clear"
+    },
+    "analysis": {
+      "title": "ATS Analysis Results",
+      "subtitle": "Your resume's compatibility with Applicant Tracking Systems",
+      "grade": "Grade",
+      "progress": {
+        "poor": "Poor",
+        "good": "Good", 
+        "excellent": "Excellent"
+      }
+    },
+    "breakdown": {
+      "title": "Analysis Breakdown",
+      "subtitle": "Detailed analysis of different resume components"
+    },
+    "empty": {
+      "title": "Ready to Analyze Your Resume?",
+      "subtitle": "Upload your resume to get started with our AI-powered ATS analysis",
+      "features": {
+        "ai": "AI-Powered Analysis",
+        "keywords": "Keyword Optimization",
+        "recommendations": "Personalized Recommendations"
+      }
+    }
+  },
+  "converter": {
+    "title": "Document Converter",
+    "subtitle": "Convert documents and images between multiple formats with high precision",
+    "tabs": {
+      "pdfToWord": "PDF to Word",
+      "pdfToWordDesc": "Convert PDF documents to editable Word files",
+      "wordToPdf": "Word to PDF",
+      "wordToPdfDesc": "Convert Word documents to PDF format",
+    "pdfToImage": "PDF to JPG",
+    "pdfToImageDesc": "Convert PDF pages to JPG images",
+    "pdfToJpg": "PDF to JPG",
+    "pdfToJpgDesc": "Convert PDF pages to JPG images",
+      "imageToPdf": "Image to PDF",
+      "imageToPdfDesc": "Combine multiple images into a PDF"
+    },
+    "upload": {
+      "dragDrop": "Drag and drop your file here",
+      "dropHere": "Drop your file here",
+      "orClick": "or click to browse",
+      "pdftowordFormat": "Supported format: PDF",
+      "wordtopdfFormat": "Supported formats: DOC, DOCX",
+      "pdftoimageFormat": "Supported format: PDF",
+      "imagetopdfFormat": "Supported formats: JPG, PNG, WebP, GIF",
+      "multiple": "You can upload multiple images (up to 20)",
+      "addMore": "Add More Images",
+      "maxSize": "Maximum file size: 10MB per file"
+    },
+    "buttons": {
+      "convert": "Convert Now",
+      "converting": "Converting...",
+      "cancel": "Cancel",
+      "convertAnother": "Convert Another File",
+      "download": "Download",
+      "preview": "Preview",
+      "close": "Close"
+    },
+    "preview": {
+      "title": "Document Preview"
+    },
+    "status": {
+      "converted": "Converted Successfully",
+      "error": "Conversion Failed",
+      "pages": "{{count}} pages converted"
+    },
+    "errors": {
+      "conversionFailed": "Conversion failed. Please try again."
+    },
+    "features": {
+      "fast": {
+        "title": "Lightning Fast",
+        "desc": "Convert your documents in seconds with our optimized processing"
+      },
+      "secure": {
+        "title": "100% Secure",
+        "desc": "Your files are automatically deleted after conversion for maximum security"
+      },
+      "quality": {
+        "title": "High Quality",
+        "desc": "Preserve formatting and layout with precision conversion technology"
+      }
+    }
+  }
+}
