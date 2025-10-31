@@ -4,9 +4,6 @@ import { useDropzone } from 'react-dropzone'
 import { FileText, File, Download, Upload, ArrowRight, CheckCircle, AlertCircle, Loader, RefreshCw, X, Image as ImageIcon, Plus, Trash2 } from 'lucide-react'
 import useDownloadWithAuth from '../hooks/useDownloadWithAuth'
 import LoginModal from '../components/LoginModal'
-import SignupModal from '../components/SignupModal'
-import ForgotPasswordModal from '../components/ForgotPasswordModal'
-import ResetPasswordModal from '../components/ResetPasswordModal'
 import './DocumentConverter.css'
 
 const DocumentConverter = () => {
@@ -25,21 +22,9 @@ const DocumentConverter = () => {
   const {
     requireAuthForDownload,
     showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showResetPasswordModal,
     handleLoginSuccess,
-    handleSignupSuccess,
-    handleResetSuccess,
     handleLoginModalClose,
-    handleSignupModalClose,
-    handleForgotPasswordModalClose,
-    handleResetPasswordModalClose,
-    showSignup,
-    showForgotPassword,
-    showResetPassword,
-    handleGoogleLogin,
-    backToLogin
+    handleGoogleLogin
   } = useDownloadWithAuth()
 
   function getAllowedTypes(tab) {
@@ -492,6 +477,7 @@ const DocumentConverter = () => {
                           <span className="info-label">Status:</span>
                           <span className="info-value success">✓ Conversion Complete</span>
                         </div>
+
                       </div>
                       <p className="preview-note">Word documents are best viewed in Microsoft Word, Google Docs, or LibreOffice.</p>
                     </div>
@@ -547,32 +533,12 @@ const DocumentConverter = () => {
         isOpen={showLoginModal}
         onClose={handleLoginModalClose}
         onLoginSuccess={handleLoginSuccess}
-        onShowSignup={showSignup}
-        onShowForgotPassword={showForgotPassword}
         onGoogleLogin={handleGoogleLogin}
-      />
-      
-      <SignupModal
-        isOpen={showSignupModal}
-        onClose={handleSignupModalClose}
-        onSignupSuccess={handleSignupSuccess}
-      />
-      
-      <ForgotPasswordModal
-        isOpen={showForgotPasswordModal}
-        onClose={handleForgotPasswordModalClose}
-        onBackToLogin={backToLogin}
-        onResetSuccess={showResetPassword}
-      />
-      
-      <ResetPasswordModal
-        isOpen={showResetPasswordModal}
-        onClose={handleResetPasswordModalClose}
-        onResetSuccess={handleResetSuccess}
       />
     </div>
   )
 }
 
 export default DocumentConverter
+
 

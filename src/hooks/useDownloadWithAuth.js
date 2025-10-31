@@ -4,9 +4,6 @@ import { useAuth } from '../contexts/AuthContext'
 const useDownloadWithAuth = () => {
   const { isAuthenticated } = useAuth()
   const [showLoginModal, setShowLoginModal] = useState(false)
-  const [showSignupModal, setShowSignupModal] = useState(false)
-  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false)
-  const [showResetPasswordModal, setShowResetPasswordModal] = useState(false)
 
   // Listen for authentication success events
   useEffect(() => {
@@ -36,80 +33,27 @@ const useDownloadWithAuth = () => {
     window.dispatchEvent(new CustomEvent('authSuccess'))
   }
 
-  const handleSignupSuccess = () => {
-    // User is now authenticated - they can manually click download button
-    // No automatic download execution
-    window.dispatchEvent(new CustomEvent('authSuccess'))
-  }
-
-  const handleResetSuccess = () => {
-    // User is now authenticated - they can manually click download button
-    // No automatic download execution
-    window.dispatchEvent(new CustomEvent('authSuccess'))
-  }
-
   const handleLoginModalClose = () => {
     setShowLoginModal(false)
   }
 
-  const handleSignupModalClose = () => {
-    setShowSignupModal(false)
-  }
-
-  const handleForgotPasswordModalClose = () => {
-    setShowForgotPasswordModal(false)
-  }
-
-  const handleResetPasswordModalClose = () => {
-    setShowResetPasswordModal(false)
-  }
-
-  const showSignup = () => {
-    setShowLoginModal(false)
-    setShowSignupModal(true)
-  }
-
-  const showForgotPassword = () => {
-    setShowLoginModal(false)
-    setShowForgotPasswordModal(true)
-  }
-
-  const handleGoogleLogin = (loginWithGoogle) => {
+  const handleGoogleLogin = async (loginWithGoogle) => {
     // Get current page URL for return after login
     const currentUrl = window.location.pathname + window.location.search
-    loginWithGoogle(currentUrl)
-  }
-
-  const showResetPassword = () => {
-    setShowForgotPasswordModal(false)
-    setShowResetPasswordModal(true)
-  }
-
-  const backToLogin = () => {
-    setShowSignupModal(false)
-    setShowForgotPasswordModal(false)
-    setShowResetPasswordModal(false)
-    setShowLoginModal(true)
+    try {
+      await loginWithGoogle(currentUrl)
+    } catch (error) {
+      console.error('Google login failed:', error)
+      throw error
+    }
   }
 
   return {
     requireAuthForDownload,
     showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showResetPasswordModal,
     handleLoginSuccess,
-    handleSignupSuccess,
-    handleResetSuccess,
     handleLoginModalClose,
-    handleSignupModalClose,
-    handleForgotPasswordModalClose,
-    handleResetPasswordModalClose,
-    showSignup,
-    showForgotPassword,
-    showResetPassword,
-    handleGoogleLogin,
-    backToLogin
+    handleGoogleLogin
   }
 }
 

@@ -12,6 +12,8 @@ const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const axios = require('axios');
+const FormData = require('form-data');
 const pdfParse = require('pdf-parse');
 const mammoth = require('mammoth');
 const { Document, Packer, Paragraph, TextRun } = require('docx');
@@ -521,6 +523,31 @@ const upload = multer({
     }
   }
 });
+
+// Cloudmersive helper for high-fidelity conversions
+const CLOUDMERSIVE_API_KEY = process.env.CLOUDMERSIVE_API_KEY || '';
+
+const convertViaCloudmersive = async (endpointUrl, inputFilePath) => {
+  if (!CLOUDMERSIVE_API_KEY) {
+    throw new Error('CLOUDMERSIVE_API_KEY is not configured');
+  }
+
+  const form = new FormData();
+  form.append('inputFile', fs.createReadStream(inputFilePath));
+
+  const response = await axios.post(endpointUrl, form, {
+    headers: {
+      ...form.getHeaders(),
+      Apikey: CLOUDMERSIVE_API_KEY
+    },
+    responseType: 'arraybuffer',
+    maxContentLength: Infinity,
+    maxBodyLength: Infinity,
+    timeout: 120000
+  });
+
+  return Buffer.from(response.data);
+};
 
 // Resume parsing function
 const parseResume = async (filePath, fileType) => {
@@ -1970,111 +1997,143 @@ app.post('/api/download/:format', async (req, res) => {
 });
 
 // Document Conversion endpoints
-app.post('/api/convert/pdf-to-word', upload.single('file'), async (req, res) => {
+// High-fidelity conversions via Cloudmersive (preserves layout/images)
+app.post('/api/convert-exact/pdf-to-word', upload.single('file'), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ error: 'No file uploaded' });
     }
-
     if (req.file.mimetype !== 'application/pdf') {
       fs.unlinkSync(req.file.path);
       return res.status(400).json({ error: 'Invalid file type. Only PDF files are allowed.' });
     }
 
-    console.log('Processing PDF file:', req.file.originalname);
+    const endpoint = 'https://api.cloudmersive.com/convert/pdf/to/docx';
+    const buffer = await convertViaCloudmersive(endpoint, req.file.path);
 
-    // Set up progress tracking
-    let progress = 0;
-    const updateProgress = (newProgress, message = '') => {
-      progress = newProgress;
-      console.log(`PDF to Word progress: ${progress}% - ${message}`);
-    };
+    // Clean up uploaded file
+    fs.unlinkSync(req.file.path);
 
-    // Step 1: Reading PDF file (15%)
-    updateProgress(15, 'Reading PDF file...');
+    const base = path.parse(req.file.originalname).name + '.docx';
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    res.setHeader('Content-Disposition', `inline; filename="${base}"`);
+    res.setHeader('X-Filename', base);
+    return res.send(buffer);
+  } catch (error) {
+    if (req.file && fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
+    console.error('Cloudmersive PDF->Word error:', error.response?.data || error.message);
+    const msg = error.response?.data?.Message || error.message || 'Failed to convert PDF to Word.';
+    return res.status(500).json({ error: msg });
+  }
+});
+
+app.post('/api/convert-exact/word-to-pdf', upload.single('file'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    const allowedMimeTypes = [
+      'application/msword',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    ];
+    if (!allowedMimeTypes.includes(req.file.mimetype)) {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: 'Invalid file type. Only DOC and DOCX files are allowed.' });
+    }
+
+    const isDocx = req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || /\.docx$/i.test(req.file.originalname);
+    const endpoint = isDocx
+      ? 'https://api.cloudmersive.com/convert/docx/to/pdf'
+      : 'https://api.cloudmersive.com/convert/doc/to/pdf';
+
+    const buffer = await convertViaCloudmersive(endpoint, req.file.path);
+
+    // Clean up uploaded file
+    fs.unlinkSync(req.file.path);
+
+    const base = path.parse(req.file.originalname).name + '.pdf';
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${base}"`);
+    res.setHeader('X-Filename', base);
+    res.setHeader('Content-Length', buffer.length);
+    return res.send(buffer);
+  } catch (error) {
+    if (req.file && fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
+    console.error('Cloudmersive Word->PDF error:', error.response?.data || error.message);
+    const msg = error.response?.data?.Message || error.message || 'Failed to convert Word to PDF.';
+    return res.status(500).json({ error: msg });
+  }
+});
+
+app.post('/api/convert/pdf-to-word', upload.single('file'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ error: 'No file uploaded' });
+    }
+    if (req.file.mimetype !== 'application/pdf') {
+      fs.unlinkSync(req.file.path);
+      return res.status(400).json({ error: 'Invalid file type. Only PDF files are allowed.' });
+    }
+
+    // Prefer Cloudmersive if API key is configured
+    if (CLOUDMERSIVE_API_KEY) {
+      try {
+        const endpoint = 'https://api.cloudmersive.com/convert/pdf/to/docx';
+        const buffer = await convertViaCloudmersive(endpoint, req.file.path);
+        fs.unlinkSync(req.file.path);
+        const base = path.parse(req.file.originalname).name + '.docx';
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+        res.setHeader('Content-Disposition', `inline; filename="${base}"`);
+        res.setHeader('X-Filename', base);
+        return res.send(buffer);
+      } catch (cmErr) {
+        console.error('Cloudmersive fallback to local due to error:', cmErr.response?.data || cmErr.message);
+        // continue to local fallback below
+      }
+    }
+
+    console.log('Processing PDF file with local converter:', req.file.originalname);
     const dataBuffer = fs.readFileSync(req.file.path);
-    
-    // Step 2: Parsing PDF content (35%)
-    updateProgress(35, 'Parsing PDF content...');
     let pdfData;
     try {
-      pdfData = await pdfParse(dataBuffer, {
-        max: 0, // Parse all pages
-        version: 'default'
-      });
+      pdfData = await pdfParse(dataBuffer, { max: 0, version: 'default' });
     } catch (pdfError) {
       console.error('PDF parsing error:', pdfError);
       throw new Error('Unable to parse PDF file. The file may be corrupted or password-protected.');
     }
 
     const text = pdfData.text;
-    
     if (!text || text.trim().length === 0) {
       throw new Error('No text content found in PDF. The PDF may contain only images.');
     }
 
-    console.log('Extracted text length:', text.length);
-
-    // Step 3: Processing text content (55%)
-    updateProgress(55, 'Processing text content...');
-
-    // Create Word document with extracted text and better formatting
     const lines = text.split('\n');
     const paragraphs = [];
-    
     for (const line of lines) {
       const trimmedLine = line.trim();
       if (trimmedLine) {
-        paragraphs.push(
-          new Paragraph({
-            children: [new TextRun({
-              text: trimmedLine,
-              size: 24 // 12pt font
-            })],
-            spacing: { 
-              after: 200,
-              line: 360
-            }
-          })
-        );
+        paragraphs.push(new Paragraph({
+          children: [new TextRun({ text: trimmedLine, size: 24 })],
+          spacing: { after: 200, line: 360 }
+        }));
       } else {
-        // Add empty paragraph for blank lines
         paragraphs.push(new Paragraph({ text: '' }));
       }
     }
 
-    // Step 4: Creating Word document structure (75%)
-    updateProgress(75, 'Creating Word document...');
     const doc = new Document({
       sections: [{
-        properties: {
-          page: {
-            margin: {
-              top: 1440, // 1 inch
-              right: 1440,
-              bottom: 1440,
-              left: 1440
-            }
-          }
-        },
+        properties: { page: { margin: { top: 1440, right: 1440, bottom: 1440, left: 1440 } } },
         children: paragraphs
       }]
     });
-
-    // Step 5: Generating Word document buffer (90%)
-    updateProgress(90, 'Generating Word document...');
     const buffer = await Packer.toBuffer(doc);
-
-    // Step 6: Finalizing (100%)
-    updateProgress(100, 'Conversion completed!');
-    
-    // Clean up uploaded file
     fs.unlinkSync(req.file.path);
 
-    console.log('Word document created successfully');
-
-    // Send the converted file with inline disposition for preview
-    // Remove .pdf extension if present, then add .docx
     let filename = req.file.originalname.replace(/\.pdf$/i, '');
     if (!filename.endsWith('.docx')) {
       filename = path.parse(filename).name + '.docx';
@@ -2082,7 +2141,7 @@ app.post('/api/convert/pdf-to-word', upload.single('file'), async (req, res) => 
     res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
     res.setHeader('X-Filename', filename);
-    res.send(buffer);
+    return res.send(buffer);
   } catch (error) {
     if (req.file && fs.existsSync(req.file.path)) {
       fs.unlinkSync(req.file.path);
@@ -2108,126 +2167,54 @@ app.post('/api/convert/word-to-pdf', upload.single('file'), async (req, res) => 
       return res.status(400).json({ error: 'Invalid file type. Only DOC and DOCX files are allowed.' });
     }
 
-    console.log('Processing Word file:', req.file.originalname);
+    // Prefer Cloudmersive if API key is configured
+    if (CLOUDMERSIVE_API_KEY) {
+      try {
+        const isDocx = req.file.mimetype === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' || /\.docx$/i.test(req.file.originalname);
+        const endpoint = isDocx
+          ? 'https://api.cloudmersive.com/convert/docx/to/pdf'
+          : 'https://api.cloudmersive.com/convert/doc/to/pdf';
+        const buffer = await convertViaCloudmersive(endpoint, req.file.path);
+        fs.unlinkSync(req.file.path);
+        const base = path.parse(req.file.originalname).name + '.pdf';
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `inline; filename="${base}"`);
+        res.setHeader('X-Filename', base);
+        res.setHeader('Content-Length', buffer.length);
+        return res.send(buffer);
+      } catch (cmErr) {
+        console.error('Cloudmersive fallback to local due to error:', cmErr.response?.data || cmErr.message);
+        // continue to local fallback below
+      }
+    }
 
-    // Set up progress tracking
-    let progress = 0;
-    const updateProgress = (newProgress, message = '') => {
-      progress = newProgress;
-      console.log(`Word to PDF progress: ${progress}% - ${message}`);
-    };
-
-    // Step 1: Reading Word file (20%)
-    updateProgress(20, 'Reading Word file...');
-    
-    // Step 2: Extracting text content (40%)
-    updateProgress(40, 'Extracting text content...');
+    // Local basic fallback using Mammoth + Puppeteer (text only)
     const result = await mammoth.extractRawText({ path: req.file.path });
     const text = result.value;
-
     if (!text || text.trim().length === 0) {
       throw new Error('No text content found in Word document.');
     }
 
-    console.log('Extracted text length:', text.length);
-
-    // Step 3: Preparing HTML content (60%)
-    updateProgress(60, 'Preparing HTML content...');
-
-    // Step 4: Launching browser (70%)
-    updateProgress(70, 'Launching browser...');
-    const browser = await puppeteer.launch({
-      headless: 'new',
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
-    });
+    const browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox'] });
     const page = await browser.newPage();
-    
-    // Create HTML with the extracted text
-    const html = `
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta charset="UTF-8">
-        <style>
-          @page {
-            size: A4;
-            margin: 2.5cm;
-          }
-          body {
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 12pt;
-            line-height: 1.6;
-            color: #000;
-            max-width: 100%;
-            word-wrap: break-word;
-          }
-          p {
-            margin: 0 0 10pt 0;
-            text-align: justify;
-          }
-          .page-break {
-            page-break-after: always;
-          }
-        </style>
-      </head>
-      <body>
-        ${text.split('\n').filter(line => line.trim()).map(line => 
-          `<p>${line.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>`
-        ).join('')}
-      </body>
-      </html>
-    `;
-    
-    // Step 5: Rendering HTML content (80%)
-    updateProgress(80, 'Rendering HTML content...');
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4;margin:2.5cm;}body{font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.6;color:#000;max-width:100%;word-wrap:break-word;}p{margin:0 0 10pt 0;text-align:justify;}</style></head><body>${text.split('\n').filter(line=>line.trim()).map(line=>`<p>${line.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`).join('')}</body></html>`;
     await page.setContent(html, { waitUntil: 'networkidle0' });
-    
-    // Step 6: Generating PDF (90%)
-    updateProgress(90, 'Generating PDF...');
-    const pdfBuffer = await page.pdf({
-      format: 'A4',
-      printBackground: true,
-      margin: {
-        top: '2.5cm',
-        right: '2.5cm',
-        bottom: '2.5cm',
-        left: '2.5cm'
-      }
-    });
-    
+    const pdfBuffer = await page.pdf({ format: 'A4', printBackground: true, margin: { top: '2.5cm', right: '2.5cm', bottom: '2.5cm', left: '2.5cm' } });
     await browser.close();
-    
-    // Step 7: Finalizing (100%)
-    updateProgress(100, 'Conversion completed!');
-    
-    // Validate PDF buffer
-    if (!pdfBuffer || pdfBuffer.length === 0) {
-      throw new Error('Generated PDF is empty or invalid.');
-    }
-    
-    // Verify it's a valid PDF (starts with %PDF-)
-    const pdfHeader = pdfBuffer.slice(0, 5).toString('utf8');
-    if (pdfHeader !== '%PDF-') {
-      throw new Error('Generated file is not a valid PDF document.');
-    }
-    
-    console.log('PDF created successfully, size:', pdfBuffer.length, 'bytes');
-    
-    // Clean up uploaded file
     fs.unlinkSync(req.file.path);
 
-    // Send the converted file with inline disposition for preview
-    // Remove .doc/.docx extensions and add .pdf
+    if (!pdfBuffer || pdfBuffer.length === 0 || pdfBuffer.slice(0, 5).toString('utf8') !== '%PDF-') {
+      throw new Error('Generated file is not a valid PDF document.');
+    }
+
     let filename = req.file.originalname.replace(/\.(doc|docx)$/i, '');
-    // If somehow .pdf is already there, remove it first
     filename = filename.replace(/\.pdf$/i, '');
     filename = filename + '.pdf';
-    
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${filename}"`);
     res.setHeader('X-Filename', filename);
     res.setHeader('Content-Length', pdfBuffer.length);
-    res.send(pdfBuffer);
+    return res.send(pdfBuffer);
   } catch (error) {
     if (req.file && fs.existsSync(req.file.path)) {
       fs.unlinkSync(req.file.path);

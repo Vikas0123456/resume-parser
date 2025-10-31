@@ -169,8 +169,8 @@
       "pdfToWordDesc": "PDF ஆவணங்களை திருத்தக்கூடிய வேர்ட் கோப்புகளாக மாற்றவும்",
       "wordToPdf": "வேர்ட் முதல் PDF",
       "wordToPdfDesc": "வேர்ட் ஆவணங்களை PDF வடிவமைப்பில் மாற்றவும்",
-      "pdfToImage": "PDF முதல் படம்",
-      "pdfToImageDesc": "PDF இலிருந்து பக்கங்களை படங்களாக பிரித்தெடுக்கவும்",
+      "pdfToJpg": "PDF முதல் JPG",
+      "pdfToJpgDesc": "PDF பக்கங்களை JPG படங்களாக மாற்றவும்",
       "imageToPdf": "படம் முதல் PDF",
       "imageToPdfDesc": "பல படங்களை ஒரு PDF ஆக இணைக்கவும்"
     },

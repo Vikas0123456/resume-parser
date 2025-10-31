@@ -4,9 +4,6 @@ import { useDropzone } from 'react-dropzone'
 import { Upload, FileText, Download, Trash2, RefreshCw, CheckCircle, AlertCircle, Star, TrendingUp } from 'lucide-react'
 import useDownloadWithAuth from '../hooks/useDownloadWithAuth'
 import LoginModal from '../components/LoginModal'
-import SignupModal from '../components/SignupModal'
-import ForgotPasswordModal from '../components/ForgotPasswordModal'
-import ResetPasswordModal from '../components/ResetPasswordModal'
 import './ResumeParser.css'
 
 const ResumeParser = () => {
@@ -21,21 +18,9 @@ const ResumeParser = () => {
   const {
     requireAuthForDownload,
     showLoginModal,
-    showSignupModal,
-    showForgotPasswordModal,
-    showResetPasswordModal,
     handleLoginSuccess,
-    handleSignupSuccess,
-    handleResetSuccess,
     handleLoginModalClose,
-    handleSignupModalClose,
-    handleForgotPasswordModalClose,
-    handleResetPasswordModalClose,
-    showSignup,
-    showForgotPassword,
-    showResetPassword,
-    handleGoogleLogin,
-    backToLogin
+    handleGoogleLogin
   } = useDownloadWithAuth()
 
   const onDrop = useCallback((acceptedFiles) => {
@@ -395,28 +380,7 @@ const ResumeParser = () => {
         isOpen={showLoginModal}
         onClose={handleLoginModalClose}
         onLoginSuccess={handleLoginSuccess}
-        onShowSignup={showSignup}
-        onShowForgotPassword={showForgotPassword}
         onGoogleLogin={handleGoogleLogin}
-      />
-      
-      <SignupModal
-        isOpen={showSignupModal}
-        onClose={handleSignupModalClose}
-        onSignupSuccess={handleSignupSuccess}
-      />
-      
-      <ForgotPasswordModal
-        isOpen={showForgotPasswordModal}
-        onClose={handleForgotPasswordModalClose}
-        onBackToLogin={backToLogin}
-        onResetSuccess={showResetPassword}
-      />
-      
-      <ResetPasswordModal
-        isOpen={showResetPasswordModal}
-        onClose={handleResetPasswordModalClose}
-        onResetSuccess={handleResetSuccess}
       />
     </div>
   )

@@ -1,20 +1,35 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { X, Mail, Lock, Eye, EyeOff, AlertCircle, UserPlus, Key } from 'lucide-react'
+import { X, Mail, Check, AlertCircle } from 'lucide-react'
 import { useAuth } from '../contexts/AuthContext'
 import GoogleLoginButton from './GoogleLoginButton'
 import './LoginModal.css'
 
-const LoginModal = ({ isOpen, onClose, onLoginSuccess, onShowSignup, onShowForgotPassword, onGoogleLogin }) => {
+const LoginModal = ({ isOpen, onClose, onLoginSuccess, onGoogleLogin }) => {
   const { t } = useTranslation()
-  const { login, loginWithGoogle } = useAuth()
+  const { loginWithEmailCode, loginWithGoogle, sendVerificationCode } = useAuth()
   const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    code: ''
   })
-  const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [isSendingCode, setIsSendingCode] = useState(false)
   const [error, setError] = useState('')
+  const [codeSent, setCodeSent] = useState(false)
+
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset'
+    }
+  }, [isOpen])
 
   const handleInputChange = (e) => {
     const { name, value } = e.target
@@ -25,18 +40,49 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess, onShowSignup, onShowForgo
     setError('')
   }
 
+  const handleSendCode = async () => {
+    if (!formData.email.trim()) {
+      setError('Please enter your email address')
+      return
+    }
+
+    if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      setError('Please enter a valid email address')
+      return
+    }
+
+    setIsSendingCode(true)
+    setError('')
+
+    try {
+      const result = await sendVerificationCode(formData.email)
+      
+      if (result.success) {
+        setCodeSent(true)
+        setError('')
+      } else {
+        setError(result.error || 'Failed to send verification code')
+      }
+    } catch (err) {
+      setError('An unexpected error occurred')
+    } finally {
+      setIsSendingCode(false)
+    }
+  }
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     setIsLoading(true)
     setError('')
 
     try {
-      const result = await login(formData.email, formData.password)
+      const result = await loginWithEmailCode(formData.email, formData.code)
       
       if (result.success) {
         onLoginSuccess()
         onClose()
-        setFormData({ email: '', password: '' })
+        setFormData({ email: '', code: '' })
+        setCodeSent(false)
       } else {
         setError(result.error || 'Login failed')
       }
@@ -47,19 +93,65 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess, onShowSignup, onShowForgo
     }
   }
 
-  const handleClose = () => {
-    setFormData({ email: '', password: '' })
+  const handleGoogleLogin = async () => {
+    setIsLoading(true)
     setError('')
+    try {
+      if (onGoogleLogin) {
+        await onGoogleLogin(loginWithGoogle)
+      } else {
+        await loginWithGoogle()
+      }
+      onLoginSuccess()
+      onClose()
+    } catch (err) {
+      setError(err.message || 'Google login failed')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleClose = () => {
+    setFormData({ email: '', code: '' })
+    setError('')
+    setCodeSent(false)
     onClose()
   }
 
   if (!isOpen) return null
 
-  return (
+  const modalContent = (
     <div className="login-modal-overlay">
-      <div className="login-modal">
-        <div className="login-modal-header">
-          <h2 className="login-title">Login Required</h2>
+      <div className="login-modal-container">
+        {/* Left Panel - Welcome & Features */}
+        <div className="login-modal-left">
+          <h2 className="welcome-title">Welcome to Resume Parser</h2>
+          <ul className="features-list">
+            <li className="feature-item">
+              <Check className="check-icon" />
+              <span>One-step Login, Across devices access</span>
+            </li>
+            <li className="feature-item">
+              <Check className="check-icon" />
+              <span>Easy-to-use Resume Parsing features</span>
+            </li>
+            <li className="feature-item">
+              <Check className="check-icon" />
+              <span>User-friendly interface for beginners</span>
+            </li>
+            <li className="feature-item">
+              <Check className="check-icon" />
+              <span>Secure and reliable data protection</span>
+            </li>
+            <li className="feature-item">
+              <Check className="check-icon" />
+              <span>Works on both mobile and desktop browsers</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Right Panel - Login Form */}
+        <div className="login-modal-right">
           <button 
             className="close-btn"
             onClick={handleClose}
@@ -67,65 +159,49 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess, onShowSignup, onShowForgo
           >
             <X size={20} />
           </button>
-        </div>
 
-        <div className="login-modal-body">
-          <p className="login-description">
-            Please login to download files. This helps us provide better service and track usage.
-          </p>
-
-          <GoogleLoginButton 
-            onClick={() => onGoogleLogin ? onGoogleLogin(loginWithGoogle) : loginWithGoogle()}
-            disabled={isLoading}
-          />
-
-          <div className="divider">
-            <span className="divider-text">or</span>
-          </div>
+          <h2 className="login-title">Log in</h2>
 
           <form onSubmit={handleSubmit} className="login-form">
             <div className="form-group">
-              <label htmlFor="email" className="form-label">
-                <Mail className="input-icon" />
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                className="form-input"
-                placeholder="Enter your email"
-                required
-                disabled={isLoading}
-              />
+              <label htmlFor="email" className="form-label">Email</label>
+              <div className="input-with-icon">
+                <Mail className="input-icon-left" />
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="form-input"
+                  placeholder="Enter your email"
+                  required
+                  disabled={isLoading}
+                />
+              </div>
             </div>
 
             <div className="form-group">
-              <label htmlFor="password" className="form-label">
-                <Lock className="input-icon" />
-                Password
-              </label>
-              <div className="password-input-container">
+              <label htmlFor="code" className="form-label">Verification Code</label>
+              <div className="input-with-button">
                 <input
-                  type={showPassword ? 'text' : 'password'}
-                  id="password"
-                  name="password"
-                  value={formData.password}
+                  type="text"
+                  id="code"
+                  name="code"
+                  value={formData.code}
                   onChange={handleInputChange}
                   className="form-input"
-                  placeholder="Enter your password"
+                  placeholder="Enter code"
                   required
                   disabled={isLoading}
                 />
                 <button
                   type="button"
-                  className="password-toggle"
-                  onClick={() => setShowPassword(!showPassword)}
-                  disabled={isLoading}
+                  className="send-code-btn"
+                  onClick={handleSendCode}
+                  disabled={isSendingCode || !formData.email}
                 >
-                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {isSendingCode ? 'Sending...' : codeSent ? 'Resend Code' : 'Send Code'}
                 </button>
               </div>
             </div>
@@ -137,49 +213,34 @@ const LoginModal = ({ isOpen, onClose, onLoginSuccess, onShowSignup, onShowForgo
               </div>
             )}
 
-            <div className="demo-credentials">
-              <p className="demo-title">Demo Credentials:</p>
-              <p className="demo-info">
-                <strong>Email:</strong> demo@example.com<br />
-                <strong>Password:</strong> password
-              </p>
-            </div>
+            {codeSent && !error && (
+              <div className="success-message">
+                <Check className="success-icon" />
+                Verification code sent to your email!
+              </div>
+            )}
 
             <button
               type="submit"
               className="login-btn"
-              disabled={isLoading}
+              disabled={isLoading || !formData.code}
             >
-              {isLoading ? 'Logging in...' : 'Login'}
+              {isLoading ? 'Logging in...' : 'Log in'}
             </button>
           </form>
 
-          <div className="login-footer">
-            <div className="auth-links">
-              <button 
-                type="button"
-                className="auth-link"
-                onClick={onShowSignup}
-                disabled={isLoading}
-              >
-                <UserPlus className="link-icon" />
-                Create Account
-              </button>
-              <button 
-                type="button"
-                className="auth-link"
-                onClick={onShowForgotPassword}
-                disabled={isLoading}
-              >
-                <Key className="link-icon" />
-                Forgot Password?
-              </button>
-            </div>
+          <div className="google-login-section">
+            <GoogleLoginButton 
+              onClick={handleGoogleLogin}
+              disabled={isLoading}
+            />
           </div>
         </div>
       </div>
     </div>
   )
+
+  return createPortal(modalContent, document.body)
 }
 
 export default LoginModal

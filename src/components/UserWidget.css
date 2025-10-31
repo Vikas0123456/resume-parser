@@ -1,0 +1,386 @@
+/* User Widget Container */
+.user-widget-container {
+  position: relative;
+  flex-shrink: 0;
+  min-width: fit-content;
+}
+
+/* User Widget Trigger */
+.user-widget-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: none;
+  flex-shrink: 0;
+  min-width: fit-content;
+}
+
+.user-widget-trigger:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
+}
+
+.user-widget-trigger:hover .user-widget-avatar {
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4);
+}
+
+/* User Avatar */
+.user-widget-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+  transition: all 0.25s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Guest Avatar (when not logged in) */
+.guest-avatar {
+  background: var(--bg-secondary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .guest-avatar {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.guest-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--text-secondary);
+}
+
+/* Dropdown Menu */
+.user-widget-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 280px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  z-index: 1100;
+  animation: dropdownSlideIn 0.3s ease;
+}
+
+[data-theme="dark"] .user-widget-dropdown {
+  background: rgba(30, 41, 59, 0.98);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* User Header Section */
+.user-widget-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.user-widget-avatar-large {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 22px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.user-widget-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-widget-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;
+}
+
+.user-widget-email-full {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Divider */
+.user-widget-divider {
+  height: 1px;
+  background: var(--border-primary);
+  margin: 12px 0;
+}
+
+[data-theme="dark"] .user-widget-divider {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Guest Section (when not logged in) */
+.guest-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.guest-avatar-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .guest-avatar-large {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.guest-icon-large {
+  width: 36px;
+  height: 36px;
+  color: var(--text-secondary);
+}
+
+.guest-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.guest-message {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.login-modal-btn {
+  width: 100%;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.login-modal-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+/* Dropdown Items */
+.user-widget-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.user-widget-item:last-child {
+  margin-bottom: 0;
+}
+
+.user-widget-item:hover {
+  background: var(--bg-secondary);
+  transform: translateX(4px);
+}
+
+[data-theme="dark"] .user-widget-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.item-icon-wrapper {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.item-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.user-widget-item:hover .item-icon {
+  color: var(--primary-color);
+}
+
+.item-text {
+  flex: 1;
+}
+
+.item-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+/* Logout Item */
+.logout-item {
+  color: #ef4444;
+  margin-top: 4px;
+}
+
+.logout-item:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .logout-item:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.logout-item .item-icon {
+  color: #ef4444;
+}
+
+.logout-item:hover .item-icon {
+  color: #dc2626;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-widget-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .user-widget-dropdown {
+    min-width: 260px;
+  }
+
+  .guest-section {
+    padding: 16px 12px;
+  }
+
+  .guest-avatar-large {
+    width: 64px;
+    height: 64px;
+  }
+
+  .guest-icon-large {
+    width: 32px;
+    height: 32px;
+  }
+
+  .guest-title {
+    font-size: 18px;
+  }
+
+  .guest-message {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .user-widget-dropdown {
+    min-width: 240px;
+    right: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-widget-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .user-widget-avatar-large {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .user-widget-name {
+    font-size: 16px;
+  }
+
+  .user-widget-email-full {
+    font-size: 12px;
+  }
+
+  .guest-avatar-large {
+    width: 56px;
+    height: 56px;
+  }
+
+  .guest-icon-large {
+    width: 28px;
+    height: 28px;
+  }
+
+  .guest-title {
+    font-size: 17px;
+  }
+}
+

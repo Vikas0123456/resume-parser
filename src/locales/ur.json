@@ -86,8 +86,8 @@
       "pdfToWordDesc": "PDF دستاویزات کو قابل ترمیم Word فائلز میں تبدیل کریں",
       "wordToPdf": "Word سے PDF",
       "wordToPdfDesc": "Word دستاویزات کو PDF فارمیٹ میں تبدیل کریں",
-      "pdfToImage": "PDF سے تصویر",
-      "pdfToImageDesc": "PDF سے صفحات کو تصاویر کے طور پر نکالیں",
+      "pdfToJpg": "PDF سے JPG",
+      "pdfToJpgDesc": "PDF صفحات کو JPG تصاویر میں تبدیل کریں",
       "imageToPdf": "تصویر سے PDF",
       "imageToPdfDesc": "متعدد تصاویر کو ایک PDF میں ملا دیں"
     },

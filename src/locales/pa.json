@@ -86,8 +86,8 @@
       "pdfToWordDesc": "PDF ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਸੰਪਾਦਨਯੋਗ Word ਫਾਈਲਾਂ ਵਿੱਚ ਬਦਲੋ",
       "wordToPdf": "Word ਤੋਂ PDF",
       "wordToPdfDesc": "Word ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ PDF ਫਾਰਮੈਟ ਵਿੱਚ ਬਦਲੋ",
-      "pdfToImage": "PDF ਤੋਂ ਤਸਵੀਰ",
-      "pdfToImageDesc": "PDF ਤੋਂ ਪੰਨਿਆਂ ਨੂੰ ਤਸਵੀਰਾਂ ਵਜੋਂ ਕੱਢੋ",
+      "pdfToJpg": "PDF ਤੋਂ JPG",
+      "pdfToJpgDesc": "PDF ਪੰਨਿਆਂ ਨੂੰ JPG ਤਸਵੀਰਾਂ ਵਿੱਚ ਬਦਲੋ",
       "imageToPdf": "ਤਸਵੀਰ ਤੋਂ PDF",
       "imageToPdfDesc": "ਕਈ ਤਸਵੀਰਾਂ ਨੂੰ ਇੱਕ PDF ਵਿੱਚ ਮਿਲਾਓ"
     },

@@ -171,6 +171,8 @@
       "wordToPdfDesc": "ওয়ার্ড ডকুমেন্টস PDF ফরম্যাটে কনভার্ট করুন",
       "pdfToImage": "PDF থেকে ইমেজ",
       "pdfToImageDesc": "PDF থেকে পেজ ইমেজ হিসেবে এক্সট্রাক্ট করুন",
+      "pdfToJpg": "PDF থেকে JPG",
+      "pdfToJpgDesc": "PDF পেজগুলোকে JPG ছবিতে রূপান্তর করুন",
       "imageToPdf": "ইমেজ থেকে PDF",
       "imageToPdfDesc": "একাধিক ইমেজ একত্রিত করে PDF বানান"
     },

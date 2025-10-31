@@ -169,8 +169,8 @@
       "pdfToWordDesc": "PDF दस्तावेज कय एडिटेबल Word फाइल मँ बदलीं",
       "wordToPdf": "Word सँ PDF",
       "wordToPdfDesc": "Word दस्तावेज कय PDF फॉर्मेट मँ बदलीं",
-      "pdfToImage": "PDF सँ इमेज",
-      "pdfToImageDesc": "PDF सँ पेज इमेज के रूप मँ निकालीं",
+      "pdfToJpg": "PDF सँ JPG",
+      "pdfToJpgDesc": "PDF क पन्ना JPG इमेज मँ बदलीं",
       "imageToPdf": "इमेज सँ PDF",
       "imageToPdfDesc": "कई इमेज कय एक PDF मँ मिलावीं"
     },

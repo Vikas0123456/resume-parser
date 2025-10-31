@@ -169,8 +169,8 @@
       "pdfToWordDesc": "PDF दस्तावेज़ों को संपादन योग्य Word फ़ाइलों में परिवर्तित करें",
       "wordToPdf": "Word से PDF",
       "wordToPdfDesc": "Word दस्तावेज़ों को PDF प्रारूप में परिवर्तित करें",
-      "pdfToImage": "PDF से छवि",
-      "pdfToImageDesc": "PDF से पृष्ठों को छवियों के रूप में निकालें",
+      "pdfToJpg": "PDF से JPG",
+      "pdfToJpgDesc": "PDF पृष्ठों को JPG छवियों में परिवर्तित करें",
       "imageToPdf": "छवि से PDF",
       "imageToPdfDesc": "एकाधिक छवियों को एक PDF में संयोजित करें"
     },

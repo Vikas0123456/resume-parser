@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'react-router-dom'
-import { FileText, Brain, Menu, X, RefreshCw, Home, FileSearch, User, LogOut } from 'lucide-react'
-import { useAuth } from '../contexts/AuthContext'
-import ThemeToggle from './ThemeToggle'
+import { FileText, Brain, Menu, X, RefreshCw, Home, FileSearch } from 'lucide-react'
+import UserWidget from './UserWidget'
 import LanguageSelector from './LanguageSelector'
 import './Header.css'
 
@@ -11,7 +10,6 @@ const Header = () => {
   const { t, ready } = useTranslation()
   const location = useLocation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { user, logout, isAuthenticated } = useAuth()
   
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -117,28 +115,8 @@ const Header = () => {
           </nav>
 
           <div className="header-controls">
-            {isAuthenticated() ? (
-              <div className="user-status">
-                <div className="user-info">
-                  <User className="user-icon" />
-                  <span className="user-name">{user?.name || 'User'}</span>
-                </div>
-                <button 
-                  onClick={logout}
-                  className="logout-btn"
-                  title="Logout"
-                >
-                  <LogOut className="logout-icon" />
-                </button>
-              </div>
-            ) : (
-              <div className="login-status">
-                <User className="user-icon" />
-                <span className="login-text">Not logged in</span>
-              </div>
-            )}
             <LanguageSelector />
-            <ThemeToggle />
+            <UserWidget />
           </div>
         </div>
       </div>

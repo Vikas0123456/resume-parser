@@ -169,8 +169,8 @@
       "pdfToWordDesc": "PDF ડોક્યુમેન્ટ્સને એડિટેબલ વર્ડ ફાઇલ્સમાં કન્વર્ટ કરો",
       "wordToPdf": "વર્ડ થી PDF",
       "wordToPdfDesc": "વર્ડ ડોક્યુમેન્ટ્સને PDF ફોર્મેટમાં કન્વર્ટ કરો",
-      "pdfToImage": "PDF થી ઇમેજ",
-      "pdfToImageDesc": "PDFમાંથી પેજીસ ઇમેજીસ તરીકે એક્સ્ટ્રેક્ટ કરો",
+      "pdfToJpg": "PDF થી JPG",
+      "pdfToJpgDesc": "PDF પેજીસને JPG ઇમેજીસમાં કન્વર્ટ કરો",
       "imageToPdf": "ઇમેજ થી PDF",
       "imageToPdfDesc": "બહુવિધ ઇમેજીસને એક PDFમાં કમ્બાઈન કરો"
     },

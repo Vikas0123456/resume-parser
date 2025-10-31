@@ -7,20 +7,7 @@
     "title": "Resume Parser",
     "atsChecker": "ATS Checker"
   },
-  "home": {
-    "badge": "AI-Powered Resume Analysis",
-    "atsChecker": "ATS Checker",
-    "demo": {
-      "personalInfo": "Personal Information",
-      "name": "Name:",
-      "email": "Email:",
-      "experience": "Experience",
-      "sampleName": "John Doe",
-      "sampleEmail": "john@example.com",
-      "sampleJob": "Software Engineer",
-      "samplePeriod": "2020 - Present"
-    }
-  },
+  
   "navigation": {
     "home": "Home",
     "parser": "Resume Parser",
@@ -44,6 +31,16 @@
     },
     "getStarted": "Get Started",
     "learnMore": "Learn More",
+    "demo": {
+      "personalInfo": "Personal Information",
+      "name": "Name:",
+      "email": "Email:",
+      "experience": "Experience",
+      "sampleName": "John Doe",
+      "sampleEmail": "john@example.com",
+      "sampleJob": "Software Engineer",
+      "samplePeriod": "2020 - Present"
+    },
     "demo": {
       "personalInfo": "Personal Information",
       "name": "Name:",
@@ -183,10 +180,8 @@
       "pdfToWordDesc": "Convert PDF documents to editable Word files",
       "wordToPdf": "Word to PDF",
       "wordToPdfDesc": "Convert Word documents to PDF format",
-    "pdfToImage": "PDF to JPG",
-    "pdfToImageDesc": "Convert PDF pages to JPG images",
-    "pdfToJpg": "PDF to JPG",
-    "pdfToJpgDesc": "Convert PDF pages to JPG images",
+      "pdfToJpg": "PDF to JPG",
+      "pdfToJpgDesc": "Convert PDF pages to JPG images",
       "imageToPdf": "Image to PDF",
       "imageToPdfDesc": "Combine multiple images into a PDF"
     },
